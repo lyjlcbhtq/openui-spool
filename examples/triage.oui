@@ -1,0 +1,15 @@
+root = Stack([header, tabs])
+$urgent = false
+$visits = 0
+header = Card([title, controls, readout])
+title = CardHeader("Lost & found", "A native notebook and a derived list")
+controls = Buttons([allItems, due])
+allItems = Button("All items", @Set($urgent, false), $urgent ? "secondary" : "primary")
+due = Button("Priority", @Set($urgent, true), $urgent ? "primary" : "secondary")
+readout = TextContent("Reviews completed    /    " + $visits)
+tabs = Tabs([inbox, help])
+inbox = TabItem("items", "To review", items)
+help = TabItem("help", "How it works", Card([TextContent("Choose Priority to filter the list. Review an item to inspect the action sent to the host.")]))
+rows = [{id: "A84", item: "Canvas bag", due: true}, {id: "C10", item: "Umbrella", due: false}, {id: "A44", item: "Blue passport", due: true}]
+filtered = $urgent ? @Filter(rows, "due", "==", true) : rows
+items = Stack(@Each(filtered, "row", Card([TextContent(row.item, "lg"), Button("Review   /   " + row.id, Action([@Set($visits, $visits + 1), @ToAssistant("Review item", {id: row.id})]), "secondary")])))

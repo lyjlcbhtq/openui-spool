@@ -1,0 +1,2 @@
+details = CardHeader("The Alpine Line", "Platform changed    /    Track 6")
+price = $fare == "Scenic" ? 51 : ($fare == "Standard" ? 29 : 79)

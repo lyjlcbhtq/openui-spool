@@ -1,0 +1,15 @@
+root = Stack([summary, history])
+$metric = "On time"
+summary = Card([title, period, graph])
+title = CardHeader("Dispatch desk", "Arrivals by station    /    illustrative week")
+period = Buttons([early, late])
+early = Button("On time", @Set($metric, "On time"), $metric == "On time" ? "primary" : "secondary")
+late = Button("Delayed", @Set($metric, "Delayed"), $metric == "Delayed" ? "primary" : "secondary")
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+regular = [Series("West", [12,32,23,42,48,35,29]), Series("East", [15,22,28,35,24,19,23])]
+irregular = [Series("West", [4,7,2,9,3,2,1]), Series("East", [0,2,5,3,1,1,2])]
+graph = $metric == "On time" ? BarChart(days, regular) : LineChart(days, irregular)
+history = Card([subtitle, table, explain])
+subtitle = TextContent("Monday departures", "lg")
+table = Table([Col("Service", ["IR 46", "RE 15", "IC 2"]), Col("Track", ["7", "5", "4"]), Col("Due", ["08:05", "08:13", "08:31"])])
+explain = Button("Ask about " + $metric, @ToAssistant("Explain trend", {metric: $metric}))

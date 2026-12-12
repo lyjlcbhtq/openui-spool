@@ -1,0 +1,18 @@
+root = Stack([ticket, booking])
+$traveler = ""
+$fare = "Scenic"
+ticket = Card([rail, details])
+rail = RailPass("Zürich", "Lugano", "IR  46", "08:05", "10:58")
+details = CardHeader("The Alpine Line", "SAT  19 DEC    /    2h 53m    /    Direct")
+booking = Card([form])
+form = Form("journey", actions, [person, cabin, cost])
+person = FormControl("Passenger", nameField)
+nameField = Input("traveler", "Your name", "text", {required: true, maxLength: 45}, $traveler)
+cabin = FormControl("Seat", seatField)
+seatField = Select("seat", seats, "Seat type", null, $fare)
+seats = [SelectItem("Scenic", "Scenic"), SelectItem("First class", "First class"), SelectItem("Standard", "Standard")]
+price = $fare == "Scenic" ? 64 : ($fare == "Standard" ? 39 : 98)
+cost = TextContent("CHF " + price + "    /    " + $fare, "lg")
+actions = Buttons([clear, hold])
+clear = Button("Reset", @Reset($traveler, $fare), "secondary", "button")
+hold = Button("Request seat", @ToAssistant("Hold a seat", {passenger: $traveler, seat: $fare, chf: price}), "primary", "submit")

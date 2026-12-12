@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pyz
+.venv/
+deliverables/
+STATUS.md
+ITERATION_LOG.md
+CONTEST.md
